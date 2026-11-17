@@ -27,6 +27,7 @@ export const backend = [
   { src: "/be/java.svg", alt: "Java" },
   { src: "/be/python.svg", alt: "Python" },
   { src: "/be/dart.svg", alt: "Dart" },
+  { src: "/be/kotlin.svg", alt: "Kotlin" },
 ];
 
 export const devops = [

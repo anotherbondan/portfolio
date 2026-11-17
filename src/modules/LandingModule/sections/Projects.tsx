@@ -20,7 +20,7 @@ export default function Projects() {
         description="Ideas, engineered into experiences"
       />
       <div className="-m-2 grid gap-14 overflow-clip p-2 min-[768px]:gap-24">
-        {["matakota", "compfest-18", "fiorisce"].map((id, index) => (
+        {["lansiap", "compfest-18", "fiorisce"].map((id, index) => (
           <Project
             key={id}
             data={projectsData.find((p) => p.id === id)!}
@@ -31,7 +31,9 @@ export default function Projects() {
       <div className="mt-16 block gap-6 border-t border-border pt-[30px] min-[768px]:mt-25 min-[768px]:flex min-[768px]:items-baseline min-[768px]:justify-between">
         <h3 className="text-[28px] font-medium">
           Project archive{" "}
-          <span className="font-mono text-[13px] text-muted">/ 14</span>
+          <span className="font-mono text-[13px] text-muted">
+            / {projectsData.length}
+          </span>
         </h3>
         <p className="mt-3 text-[12px] text-muted min-[768px]:mt-0">
           A complete collection of my work and contributions.
