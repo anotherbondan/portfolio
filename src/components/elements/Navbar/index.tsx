@@ -1,12 +1,13 @@
 "use client";
 import { Container } from "@/components/ui/layout";
 import { Brand } from "@/components/ui/brand";
+import Button from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
-import { TextLink } from "@/components/ui/text-link";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
+import { FaLinkedinIn } from "react-icons/fa6";
 import { ColorThemeDropdown } from "@/components/ui/color-theme-dropdown";
 const links = [
   { name: "Home", id: "home", href: "/#home" },
@@ -105,14 +106,20 @@ export default function Navbar() {
                 {mounted && resolvedTheme === "light" ? "☾" : "☼"}
               </span>
             </IconButton>
-            <TextLink
-              className="ml-3 max-[1024px]:hidden"
-              href="https://www.linkedin.com/in/anandagautama/"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Button
+              asChild
+              size="compact"
+              className="size-11 p-0 max-[1024px]:hidden"
             >
-              LinkedIn ↗
-            </TextLink>
+              <a
+                href="https://www.linkedin.com/in/anandagautama/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+              >
+                <FaLinkedinIn className="size-[18px]" aria-hidden="true" />
+              </a>
+            </Button>
             <IconButton
               ref={trigger}
               className="min-[768px]:hidden"

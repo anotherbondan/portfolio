@@ -31,11 +31,6 @@ export default function Hero() {
     >
       <Container className="grid grid-cols-4 items-center gap-0 min-[768px]:grid-cols-12 min-[768px]:gap-x-6">
         <div className="relative z-2 col-span-full min-[768px]:col-span-8">
-          <Reveal hero>
-            <Eyebrow>
-              <span className="text-accent">●</span> Information Systems Student
-            </Eyebrow>
-          </Reveal>
           <h1 className="my-6 text-[clamp(3.25rem,12vw,5.8rem)] leading-[0.98] font-medium tracking-[-0.065em] max-[360px]:text-[12vw] min-[768px]:mt-7 min-[768px]:text-[clamp(4rem,8.2vw,6rem)] min-[1024px]:text-[clamp(4.5rem,8.2vw,8.1rem)]">
             <span className="-mb-[0.08em] block overflow-hidden pb-[0.08em]">
               <Reveal hero index={1}>
@@ -80,11 +75,6 @@ export default function Hero() {
                   Resume <ActionIcon>↓</ActionIcon>
                 </a>
               </Button>
-              <TextLink asChild className="group/action max-[360px]:w-full">
-                <Link href="/#contact">
-                  Contact Me <ActionIcon>↗</ActionIcon>
-                </Link>
-              </TextLink>
             </div>
           </Reveal>
         </div>
@@ -129,15 +119,6 @@ export default function Hero() {
           </motion.figure>
         </Reveal>
         <div className="col-span-full mt-7 flex items-center justify-between gap-4 font-mono text-[8px] leading-[1.6] tracking-[0.1em] text-muted uppercase min-[768px]:mt-16 min-[768px]:text-[11px]">
-          <span className="max-[360px]:max-w-25">
-            Engineering with intention.
-          </span>
-          <TextLink
-            href="#project"
-            className="text-[10px] min-[768px]:text-[13px]"
-          >
-            Explore selected work ↓
-          </TextLink>
         </div>
       </Container>
     </section>
