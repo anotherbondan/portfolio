@@ -68,7 +68,7 @@ export default function Hero() {
                 className="group/action max-[768px]:gap-4 max-[768px]:px-4"
               >
                 <a
-                  href="/CV_AnandaGautamaSekarKhosmana.pdf"
+                  href="https://drive.google.com/file/d/1YnyAKT8F1tm4q4H3zjq08GK7BODncIY3/view?usp=sharing"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
