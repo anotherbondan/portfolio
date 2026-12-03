@@ -1,11 +1,8 @@
 "use client";
 import { ActionIcon } from "@/components/ui/action-icon";
 import { Container } from "@/components/ui/layout";
-import { TextLink } from "@/components/ui/text-link";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect } from "react";
 import {
   motion,
   useMotionValue,
@@ -13,12 +10,13 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import Button from "@/components/ui/button";
-import { Reveal, tactile } from "@/components/motion";
-export default function Hero() {
-  useEffect(() => {
-    window.dispatchEvent(new Event("portfolio:hero-ready"));
-  }, []);
+import { tactile } from "@/components/motion";
 
+// Mirror the portrait's three mobile columns and four desktop columns.
+const portraitSizes =
+  "(max-width: 360px) calc(75vw - 24px), (max-width: 767px) min(330px, calc(75vw - 30px)), (max-width: 1023px) calc((100vw - 112px) / 3), min(411px, calc((100vw - 144px) / 3))";
+
+export default function Hero() {
   const reduced = useReducedMotion();
   const x = useMotionValue(0),
     y = useMotionValue(0);
@@ -33,22 +31,16 @@ export default function Hero() {
         <div className="relative z-2 col-span-full min-[768px]:col-span-8">
           <h1 className="my-6 text-[clamp(3.25rem,12vw,5.8rem)] leading-[0.98] font-medium tracking-[-0.065em] max-[360px]:text-[12vw] min-[768px]:mt-7 min-[768px]:text-[clamp(4rem,8.2vw,6rem)] min-[1024px]:text-[clamp(4.5rem,8.2vw,8.1rem)]">
             <span className="-mb-[0.08em] block overflow-hidden pb-[0.08em]">
-              <Reveal hero index={1}>
-                Ananda
-              </Reveal>
+              Ananda
             </span>
             <span className="-mb-[0.08em] block overflow-hidden pb-[0.08em]">
-              <Reveal hero index={2}>
-                Gautama <span className="text-accent">SK.</span>
-              </Reveal>
+              Gautama <span className="text-accent">SK.</span>
             </span>
           </h1>
-          <Reveal hero index={3}>
-            <p className="mb-[18px] font-display text-[25px] tracking-[-0.02em] min-[768px]:text-[clamp(1.5rem,2.5vw,2.2rem)]">
-              Software Engineer
-            </p>
-          </Reveal>
-          <Reveal hero index={4}>
+          <p className="mb-[18px] font-display text-[25px] tracking-[-0.02em] min-[768px]:text-[clamp(1.5rem,2.5vw,2.2rem)]">
+            Software Engineer
+          </p>
+          <div>
             <p className="max-w-120 text-[13px] leading-[1.9] text-muted min-[768px]:max-w-[510px] min-[768px]:text-[15px]">
               I specialize in building scalable web applications, designing
               elegant user interfaces, and solving complex problems with code.
@@ -59,7 +51,7 @@ export default function Hero() {
                 className="group/action max-[768px]:gap-4 max-[768px]:px-4"
               >
                 <Link href="/#project">
-                  View My Work <ActionIcon>↗</ActionIcon>
+                  View My Work <ActionIcon>↓</ActionIcon>
                 </Link>
               </Button>
               <Button
@@ -72,17 +64,13 @@ export default function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Resume <ActionIcon>↓</ActionIcon>
+                  Resume <ActionIcon>↗</ActionIcon>
                 </a>
               </Button>
             </div>
-          </Reveal>
+          </div>
         </div>
-        <Reveal
-          className="relative col-start-2 col-end-5 mt-[50px] w-full max-w-[330px] justify-self-end min-[768px]:col-start-9 min-[768px]:col-end-13 min-[768px]:mt-15 min-[768px]:max-w-none"
-          hero
-          index={3}
-        >
+        <div className="relative col-start-2 col-end-5 mt-[50px] w-full max-w-[330px] justify-self-end min-[768px]:col-start-9 min-[768px]:col-end-13 min-[768px]:mt-15 min-[768px]:max-w-none">
           <motion.figure
             className="group/portrait relative aspect-[5/4] w-full border border-border bg-surface before:absolute before:-top-3.5 before:right-3.5 before:bottom-3.5 before:-left-3.5 before:-z-1 before:border before:border-accent motion-reduce:transform-none! min-[768px]:aspect-[4/5]"
             style={{ x: reduced ? 0 : sx, y: reduced ? 0 : sy }}
@@ -113,13 +101,13 @@ export default function Hero() {
               alt="Ananda Gautama SK"
               fill
               priority
-              sizes="(max-width: 767px) 80vw, (max-width: 1023px) 36vw, 400px"
+              fetchPriority="high"
+              sizes={portraitSizes}
               className="object-cover object-[center_35%] grayscale transition-[filter] duration-[280ms] ease-linear group-hover/portrait:grayscale-0 min-[768px]:object-center"
             />
           </motion.figure>
-        </Reveal>
-        <div className="col-span-full mt-7 flex items-center justify-between gap-4 font-mono text-[8px] leading-[1.6] tracking-[0.1em] text-muted uppercase min-[768px]:mt-16 min-[768px]:text-[11px]">
         </div>
+        <div className="col-span-full mt-7 flex items-center justify-between gap-4 font-mono text-[8px] leading-[1.6] tracking-[0.1em] text-muted uppercase min-[768px]:mt-16 min-[768px]:text-[11px]"></div>
       </Container>
     </section>
   );

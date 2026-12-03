@@ -9,39 +9,59 @@ import {
   useReducedMotion,
   useSpring,
 } from "framer-motion";
-import { ReactNode, useEffect, useRef } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
+
+const cursorMediaQuery =
+  "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+
 export const timing = {
   feedback: 0.14,
   state: 0.28,
   entrance: 0.6,
-  hero: 0.9,
-  stagger: 0.07,
 };
 export const entranceEase = [0.22, 1, 0.36, 1] as const;
 export const tactile = { type: "spring", stiffness: 220, damping: 26 } as const;
 export function MotionProvider({ children }: { children: ReactNode }) {
+  const [cursorPosition, setCursorPosition] = useState<{
+    x: number;
+    y: number;
+  } | null>(null);
+
+  useEffect(() => {
+    const media = window.matchMedia(cursorMediaQuery);
+    const startCursor = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse" || !media.matches) return;
+      document.removeEventListener("pointermove", startCursor);
+      setCursorPosition({ x: event.clientX, y: event.clientY });
+    };
+    document.addEventListener("pointermove", startCursor, { passive: true });
+    return () => document.removeEventListener("pointermove", startCursor);
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       {children}
-      <AccentCursor />
+      {cursorPosition && <AccentCursor initialPosition={cursorPosition} />}
     </MotionConfig>
   );
 }
 
-function AccentCursor() {
+function AccentCursor({
+  initialPosition,
+}: {
+  initialPosition: { x: number; y: number };
+}) {
   const overlay = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
+  const x = useMotionValue(initialPosition.x);
+  const y = useMotionValue(initialPosition.y);
   const ringX = useSpring(x, tactile);
   const ringY = useSpring(y, tactile);
   const scale = useMotionValue(1);
 
   useEffect(() => {
-    const media = window.matchMedia(
-      "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
-    );
+    const media = window.matchMedia(cursorMediaQuery);
     const root = document.documentElement;
-    let tracking = false;
+    let tracking = true;
     let active = false;
     let expanded = false;
     let scaleAnimation: ReturnType<typeof animate> | undefined;
@@ -161,6 +181,7 @@ function AccentCursor() {
     window.addEventListener("blur", reset);
     window.addEventListener("resize", refresh);
     media.addEventListener("change", reset);
+    refresh();
 
     return () => {
       reset();
@@ -198,14 +219,10 @@ function AccentCursor() {
 export function Reveal({
   children,
   className = "",
-  index = 0,
-  hero = false,
   mask = false,
 }: {
   children: ReactNode;
   className?: string;
-  index?: number;
-  hero?: boolean;
   mask?: boolean;
 }) {
   const reduced = useReducedMotion();
@@ -224,7 +241,7 @@ export function Reveal({
         reduced
           ? false
           : {
-              y: hero ? 32 : 20,
+              y: 20,
               opacity: 0,
               ...(mask ? { clipPath: "inset(0 0 18% 0)" } : {}),
             }
@@ -233,8 +250,7 @@ export function Reveal({
       whileInView={visible}
       viewport={{ once: true, amount: 0.18 }}
       transition={{
-        duration: reduced ? 0 : hero ? timing.hero : timing.entrance,
-        delay: reduced ? 0 : Math.min(index * timing.stagger, 0.28),
+        duration: reduced ? 0 : timing.entrance,
         ease: entranceEase,
       }}
     >

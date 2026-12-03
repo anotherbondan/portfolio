@@ -61,6 +61,7 @@ export default function Project({
 
 function ArchiveProject({ data, index }: { data: ProjectData; index: number }) {
   const open = useRef(false);
+  const [hasOpened, setHasOpened] = useState(false);
   const [previewVisible, setPreviewVisible] = useState(false);
   const reduced = useReducedMotion();
   const x = useMotionValue(0);
@@ -116,13 +117,16 @@ function ArchiveProject({ data, index }: { data: ProjectData; index: number }) {
 
   const image = (
     <div className="relative aspect-[1.8] overflow-hidden bg-surface">
-      <Image
-        src={data.cover}
-        alt={data.title + " website screenshot"}
-        fill
-        sizes="(max-width: 767px) 90vw, 600px"
-        className="object-cover object-top"
-      />
+      {hasOpened && (
+        <Image
+          src={data.cover}
+          alt={data.title + " website screenshot"}
+          fill
+          loading="eager"
+          sizes="(max-width: 767px) 90vw, 600px"
+          className="object-cover object-top"
+        />
+      )}
     </div>
   );
   return (
@@ -132,6 +136,7 @@ function ArchiveProject({ data, index }: { data: ProjectData; index: number }) {
         className="last:border-b last:border-border"
         onOpenChange={(nextOpen) => {
           open.current = nextOpen;
+          if (nextOpen) setHasOpened(true);
           setPreviewVisible(false);
         }}
         onPointerEnter={showPreview}
@@ -178,6 +183,7 @@ function ArchiveProject({ data, index }: { data: ProjectData; index: number }) {
               src={data.cover}
               alt=""
               fill
+              loading="eager"
               sizes="320px"
               className="object-cover object-top"
             />

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Outfit, Plus_Jakarta_Sans } from "next/font/google";
+import { Geist_Mono, Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "@/components/motion";
 import Navbar from "@/components/elements/Navbar";
@@ -8,16 +8,12 @@ import ScrollProgressBar from "@/components/elements/ScrollProgressBar";
 import StartupSplash from "@/components/elements/StartupSplash";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ColorThemeProvider } from "@/components/color-theme-provider";
+import { siteTitle, siteUrl } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/next";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  preload: false,
 });
 
 const outfit = Outfit({
@@ -30,12 +26,10 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
 });
 
-const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(baseUrl),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Ananda's Portfolio",
+    default: siteTitle,
     template: "%s | Ananda Gautama SK",
   },
   description:
@@ -56,7 +50,7 @@ export const metadata: Metadata = {
     "CS Student",
     "Universitas Indonesia",
   ],
-  authors: [{ name: "Ananda Gautama SK", url: baseUrl }],
+  authors: [{ name: "Ananda Gautama SK", url: siteUrl }],
   creator: "Ananda Gautama SK",
   robots: {
     index: true,
@@ -70,17 +64,17 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Ananda Gautama SK | Full-Stack Developer",
+    title: siteTitle,
     description:
       "Explore the portfolio, projects, and professional journey of Ananda Gautama SK, a passionate Software Engineer.",
-    url: baseUrl,
+    url: siteUrl,
     siteName: "Ananda Gautama SK Portfolio",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ananda Gautama SK | Full-Stack Developer",
+    title: siteTitle,
     description:
       "Explore the portfolio, projects, and professional journey of Ananda Gautama SK, a passionate Software Engineer.",
   },
@@ -98,7 +92,7 @@ export default function RootLayout({
       className="scroll-pt-24 scroll-smooth motion-reduce:scroll-auto! [@media(hover:hover)_and_(pointer:fine)_and_(prefers-reduced-motion:no-preference)]:data-[cursor-active]:cursor-none! [@media(hover:hover)_and_(pointer:fine)_and_(prefers-reduced-motion:no-preference)]:data-[cursor-active]:[&_*]:cursor-none!"
     >
       <body
-        className={`${outfit.variable} ${plusJakartaSans.variable} ${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${outfit.variable} ${plusJakartaSans.variable} ${geistMono.variable} antialiased`}
       >
         <ColorThemeProvider>
           <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>

@@ -1,6 +1,11 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import Image from "next/image";
 import { colorThemes, colorThemeStorageKey } from "@/lib/color-theme";
 import styles from "./startup-splash.module.css";
+
+// Embed the shared SVG so the short splash can show the logo on a cold load.
+const logo = readFileSync(join(process.cwd(), "public", "logo.svg"), "base64");
 
 // Show the splash before the home page first paints.
 const bootstrap = `(() => {
@@ -14,20 +19,12 @@ const bootstrap = `(() => {
     }
   } catch {}
 
-  const listeners = new AbortController();
-  const options = { signal: listeners.signal };
-  const finish = (fade) => {
-    listeners.abort();
-    clearTimeout(timeout);
-    if (fade) root.setAttribute("data-portfolio-loading", "ready");
-    else root.removeAttribute("data-portfolio-loading");
-  };
-
-  const timeout = setTimeout(() => finish(false), 2000);
-  window.addEventListener("portfolio:hero-ready", () => finish(true), options);
-  window.addEventListener("pagehide", () => finish(false), options);
-  document.addEventListener("focusin", () => finish(false), options);
+  const dismiss = () => root.removeAttribute("data-portfolio-loading");
+  window.addEventListener("pagehide", dismiss, { once: true });
+  document.addEventListener("focusin", dismiss, { once: true });
   root.setAttribute("data-portfolio-loading", "active");
+  // Also dismiss when reduced-motion styles disable the CSS fade.
+  requestAnimationFrame(() => setTimeout(dismiss, 400));
 })();`;
 
 export default function StartupSplash() {
@@ -35,18 +32,19 @@ export default function StartupSplash() {
     <>
       <script dangerouslySetInnerHTML={{ __html: bootstrap }} />
       <div
+        aria-hidden="true"
         className={`${styles.splash} fixed inset-0 z-[175] grid place-items-center overflow-auto bg-background px-6 py-4 text-foreground`}
       >
         <div className="relative grid justify-items-center gap-4 text-center">
           <Image
-            src="/logo.svg"
+            src={`data:image/svg+xml;base64,${logo}`}
             alt=""
             width={73}
             height={74}
             loading="eager"
             className="h-auto w-[clamp(3.25rem,12vw,5.8rem)]"
           />
-          <div className={styles.track} aria-hidden="true" />
+          <div className={styles.track} />
         </div>
       </div>
     </>

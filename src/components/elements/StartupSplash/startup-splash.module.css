@@ -26,7 +26,6 @@
 :global(html[data-portfolio-loading="active"]) .splash {
   visibility: visible;
   opacity: 1;
-  pointer-events: auto;
 }
 
 .track {
@@ -45,14 +44,25 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :global(html[data-portfolio-loading="ready"]) .splash {
-    transition:
-      opacity 140ms ease-out,
-      visibility 0s linear 140ms;
+  :global(html[data-portfolio-loading="active"]) .splash {
+    animation: dismiss 400ms ease-out forwards;
   }
 
   :global(html[data-portfolio-loading="active"]) .track::before {
-    animation: sweep 900ms ease-in-out infinite alternate;
+    animation: sweep 400ms ease-out forwards;
+  }
+}
+
+@keyframes dismiss {
+  0%,
+  65% {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  100% {
+    visibility: hidden;
+    opacity: 0;
   }
 }
 
