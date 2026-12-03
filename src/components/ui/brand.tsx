@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
@@ -10,16 +11,19 @@ export function Brand({
   return (
     <Link
       href="/#home"
-      className={cn(
-        "inline-flex min-h-11 items-center font-display text-[32px] leading-none font-semibold tracking-[-0.06em] min-[768px]:text-4xl",
-        className,
-      )}
+      aria-label={children == null ? "Ananda Gautama, home" : undefined}
+      className={cn("inline-flex min-h-11 min-w-11 items-center", className)}
       {...props}
     >
       {children ?? (
-        <>
-          ag<span className="text-accent">.</span>
-        </>
+        <Image
+          src="/logo.svg"
+          alt=""
+          width={73}
+          height={74}
+          loading="eager"
+          className="h-auto w-8 min-[768px]:w-9"
+        />
       )}
     </Link>
   );

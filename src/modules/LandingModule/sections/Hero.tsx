@@ -5,6 +5,7 @@ import { TextLink } from "@/components/ui/text-link";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect } from "react";
 import {
   motion,
   useMotionValue,
@@ -14,6 +15,10 @@ import {
 import Button from "@/components/ui/button";
 import { Reveal, tactile } from "@/components/motion";
 export default function Hero() {
+  useEffect(() => {
+    window.dispatchEvent(new Event("portfolio:hero-ready"));
+  }, []);
+
   const reduced = useReducedMotion();
   const x = useMotionValue(0),
     y = useMotionValue(0);

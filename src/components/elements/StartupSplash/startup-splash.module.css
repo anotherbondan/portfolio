@@ -1,0 +1,67 @@
+.splash {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.splash::before {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    to right,
+    var(--grid-color) 1px,
+    transparent 1px
+  );
+  background-size: calc(100% / 12) 100%;
+  mask-image: linear-gradient(
+    to right,
+    black,
+    transparent 35%,
+    transparent 65%,
+    black
+  );
+  content: "";
+}
+
+:global(html[data-portfolio-loading="active"]) .splash {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.track {
+  width: 5rem;
+  height: 2px;
+  overflow: hidden;
+  background: var(--border);
+}
+
+.track::before {
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: var(--accent);
+  content: "";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html[data-portfolio-loading="ready"]) .splash {
+    transition:
+      opacity 140ms ease-out,
+      visibility 0s linear 140ms;
+  }
+
+  :global(html[data-portfolio-loading="active"]) .track::before {
+    animation: sweep 900ms ease-in-out infinite alternate;
+  }
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(150%);
+  }
+}

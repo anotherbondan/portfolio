@@ -5,6 +5,7 @@ import { MotionProvider } from "@/components/motion";
 import Navbar from "@/components/elements/Navbar";
 import Footer from "@/components/elements/Footer";
 import ScrollProgressBar from "@/components/elements/ScrollProgressBar";
+import StartupSplash from "@/components/elements/StartupSplash";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ColorThemeProvider } from "@/components/color-theme-provider";
 import { Analytics } from "@vercel/analytics/next";
@@ -101,6 +102,7 @@ export default function RootLayout({
       >
         <ColorThemeProvider>
           <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+            <StartupSplash />
             <MotionProvider>
               <a
                 href="#main"

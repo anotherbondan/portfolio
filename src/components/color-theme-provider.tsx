@@ -1,8 +1,11 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
-
-type ColorTheme = "amethyst" | "sapphire" | "emerald" | "topaz" | "ruby";
+import {
+  colorThemeStorageKey,
+  isColorTheme,
+  type ColorTheme,
+} from "@/lib/color-theme";
 
 interface ColorThemeContextType {
   colorTheme: ColorTheme;
@@ -23,13 +26,10 @@ export function ColorThemeProvider({
   useEffect(() => {
     let savedTheme: string | null = null;
     try {
-      savedTheme = localStorage.getItem("color-theme");
+      savedTheme = localStorage.getItem(colorThemeStorageKey);
     } catch {}
-    if (
-      savedTheme &&
-      ["amethyst", "sapphire", "emerald", "topaz", "ruby"].includes(savedTheme)
-    ) {
-      setColorThemeState(savedTheme as ColorTheme);
+    if (isColorTheme(savedTheme)) {
+      setColorThemeState(savedTheme);
       document.documentElement.setAttribute("data-theme-color", savedTheme);
     }
   }, []);
@@ -37,7 +37,7 @@ export function ColorThemeProvider({
   const setColorTheme = (theme: ColorTheme) => {
     setColorThemeState(theme);
     try {
-      localStorage.setItem("color-theme", theme);
+      localStorage.setItem(colorThemeStorageKey, theme);
     } catch {}
     document.documentElement.setAttribute("data-theme-color", theme);
   };
